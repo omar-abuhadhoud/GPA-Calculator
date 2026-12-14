@@ -1,34 +1,30 @@
-# GPA Calculator & Planner 🎓
+# GPA Calculator
 
-A specialized desktop application designed to assist students in navigating their academic roadmap. Unlike simple calculators, this tool integrates specific **Major** requirements to track academic progress, manage course loads (Taken/Dropped), and forecast future GPA scenarios.
+A Windows desktop app for working out your GPA before grades come out. You sign up
+with your university and major, add the courses you're taking this semester with the
+grades you expect, and it calculates your new cumulative GPA.
 
-## 🏗 System Architecture
+## What it does
 
-The application is engineered using a robust **3-Tier Architecture** to separate the calculation logic from data management:
+- Lists only the courses from your major's plan that you can take, based on what you've already passed.
+- Uses your university's own grade scale to convert letter grades to points.
+- Handles retakes: a retaken course only replaces the old grade if the new one is higher,
+  and its hours aren't counted twice.
+- When you save a calculation, those grades become part of your record, so next time it
+  starts from your saved GPA and hours.
+- Shows a course's prerequisites and which courses it unlocks, your past attempts at a
+  course, and all your passed courses (filterable by name, course number or grade).
+- Passwords are hashed with BCrypt. "Remember me" stores the login encrypted with Windows DPAPI.
 
-* **Presentation Layer:** A Windows Forms interface for managing course lists and viewing academic summaries.
-* **Business Logic Layer (BLL):** Contains the core algorithms for weighing grades, excluding dropped courses from calculations, and validating major requirements.
-* **Data Access Layer (DAL):** Utilizes **ADO.NET** for high-performance, raw SQL interactions to retrieve and store course catalogs and student records.
+## How it's built
 
-## 🚀 Key Features
+C# and Windows Forms on .NET Framework, with SQL Server through ADO.NET. The solution
+has three projects: the UI (`GPA_Calculator`), business logic (`GPA_CalculatorBusiness`)
+and data access (`GPA_CalculatorDataAccess`). Most of the course rules (prerequisites,
+retakes, hour totals) are SQL functions in the database.
 
-### 📊 Advanced GPA Calculation
-* **Status-Based Logic:** Intelligent calculation that distinguishes between **Taken**, **Dropped**, and **In-Progress** courses to ensure accurate cumulative averages.
-* **Major-Specific Weighting:** Calculates GPA based on the specific credit hour requirements of the selected Major.
+## Running it
 
-### 🗺️ Academic Roadmap
-* **Subject Tracking:** precise management of the student's history, allowing them to log passed subjects and identify courses that were withdrawn/dropped.
-* **Future Planning:** Capabilities to list "Required" subjects that haven't been taken yet, helping students plan upcoming semesters to meet graduation criteria.
-
-### 📚 Curriculum Management
-* **Course Catalog:** A database of available subjects linked to specific Majors.
-* **Credit Hour Management:** Tracks total hours completed versus hours remaining for the degree.
-
-## 🛠 Tech Stack
-
-* **Language:** C#
-* **Framework:** .NET Framework (Windows Forms)
-* **Data Access:** ADO.NET (Raw SQL)
-* **Database:** MS SQL Server
-* **Architecture:** 3-Tier (N-Tier)
-
+1. Restore `GPA_CalculatorDataAccess/GPACalculator.bak` in SQL Server as a database named `GPACalculator`.
+2. Change the connection string in `GPA_CalculatorDataAccess/clsDataAccessSettings.cs` to match your server.
+3. Open `GPA-Calculator.sln` in Visual Studio, restore the NuGet packages and run the `GPA_Calculator` project.
